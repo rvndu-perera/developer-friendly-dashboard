@@ -11,10 +11,14 @@ export default function Header() {
       className="flex items-center justify-between rounded-3xl bg-white px-6 py-3 lg:px-12"
     >
       <div className="flex items-center gap-1">
-        <svg width="28" height="32" viewBox="0 0 28 32" fill="none" aria-hidden>
-          <path d="M2 4h24L14 18v10l-6 4V18L2 4Z" fill="#ff4d0d" />
-        </svg>
-        <span className="text-3xl font-medium tracking-tight text-neutral-900">apolic</span>
+        <Image
+          src="/head-logo.png"
+          alt="Japolic"
+          width={180}
+          height={48}
+          priority
+          className="h-10 w-auto object-contain"
+        />
       </div>
 
       <div className="flex items-center gap-4">
@@ -33,8 +37,14 @@ export default function Header() {
             <p className="text-sm font-semibold">Kulani Perera</p>
             <p className="text-xs text-brand">Free Account</p>
           </div>
-          {/* put your avatar at /public/avatar.png */}
-          <Image src="/avatar.png" alt="Kulani Perera" width={64} height={64} className="size-16 rounded-xl bg-neutral-200 object-cover" />
+          <Image
+            src="/avatar.png"
+            alt="Kulani Perera"
+            width={64}
+            height={64}
+            priority
+            className="size-16 shrink-0 rounded-xl bg-neutral-200 object-cover"
+          />
         </div>
       </div>
     </motion.header>
