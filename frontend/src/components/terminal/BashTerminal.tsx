@@ -28,7 +28,7 @@ export default function BashTerminal() {
           {copied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
         </IconButton>
       </div>
-      <pre className="overflow-x-auto px-4 py-6 font-mono text-xs text-neutral-700 sm:px-5 sm:text-sm">
+      <pre className="theme-scrollbar overflow-x-auto px-4 py-6 font-mono text-xs text-neutral-700 sm:px-5 sm:text-sm">
         <code>1. {CMD}</code>
       </pre>
     </div>

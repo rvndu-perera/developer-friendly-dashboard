@@ -10,3 +10,27 @@
   --color-success: #0a7a2f;
   --color-surface: #f0f0f0;
 }
+
+.theme-scrollbar {
+  scrollbar-color: var(--color-brand) var(--color-surface);
+  scrollbar-width: thin;
+}
+
+.theme-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.theme-scrollbar::-webkit-scrollbar-track {
+  border-radius: 9999px;
+  background: var(--color-surface);
+}
+
+.theme-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: var(--color-brand);
+}
+
+.theme-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-dark);
+}

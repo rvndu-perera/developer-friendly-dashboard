@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${mono.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${mono.variable} theme-scrollbar`}>
       <body className="bg-surface font-sans text-neutral-900 antialiased">
         <div className="mx-auto flex max-w-[1920px] flex-col gap-3 p-3 sm:p-4 xl:p-6">
           <Header />

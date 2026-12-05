@@ -21,7 +21,7 @@ export default function VolumePoolsTable() {
         <span className="rounded-full bg-neutral-100 px-3 py-1.5 text-xs text-neutral-500 sm:text-sm">POSIX / NVMe-oF Layer</span>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="theme-scrollbar overflow-x-auto">
         <div className={`${ROW_GRID} min-w-262.5 bg-neutral-50 px-6 py-4 text-center text-sm font-medium`}>
           {cols.map((c) => <span key={c}>{c}</span>)}
         </div>
