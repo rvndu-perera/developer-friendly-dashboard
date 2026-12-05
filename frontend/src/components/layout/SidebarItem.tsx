@@ -10,12 +10,15 @@ export default function SidebarItem({ label, icon: Icon, active }: { label: stri
       <motion.a
         href="#"
         whileHover={{ x: 4 }}
+        aria-current={active ? "page" : undefined}
         className={cn(
-          "flex items-center gap-3 rounded-lg px-1 py-3 text-[17px] transition-colors",
-          active ? "text-brand" : "text-neutral-500 hover:text-neutral-900"
+          "flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:px-2",
+          active
+            ? "bg-brand-soft text-brand"
+            : "text-neutral-500 hover:bg-brand-soft hover:text-brand"
         )}
       >
-        <Icon className="size-5" strokeWidth={1.5} />
+        <Icon className="size-4 shrink-0" strokeWidth={1.5} />
         {label}
       </motion.a>
     </motion.li>

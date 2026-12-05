@@ -11,13 +11,13 @@ const tabs = ["All Volumes (3)", "NVME Fast Tier (5)", "Hybrid Tier(2)", "Degrad
 export default function FilterTabs() {
   const [active, setActive] = useState(0);
   return (
-    <Card className="flex flex-wrap items-center justify-between gap-4 px-8 py-4">
-      <div className="flex items-center gap-12">
+    <Card className="flex flex-col items-stretch gap-3 rounded-2xl px-4 py-3 md:flex-row md:flex-wrap md:items-center md:justify-between lg:px-5">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 md:flex-1 md:basis-100">
         {tabs.map((t, i) => (
           <button
             key={t}
             onClick={() => setActive(i)}
-            className={cn("relative flex items-center gap-2 py-2 text-[15px] transition-colors", active === i ? "font-semibold text-brand" : "text-neutral-500")}
+            className={cn("relative flex items-center gap-2 whitespace-nowrap py-2 text-xs transition-colors sm:text-sm", active === i ? "font-semibold text-brand" : "text-neutral-500")}
           >
             {i === 3 && <span className="size-2.5 rounded-full bg-orange-400" />}
             {t}
@@ -25,12 +25,14 @@ export default function FilterTabs() {
           </button>
         ))}
       </div>
-      <div className="flex items-center gap-4">
-        <label className="flex w-102.5 max-w-full items-center gap-3 rounded-xl bg-neutral-100 px-4 py-3.5">
+      <div className="flex min-w-0 items-center gap-2 md:flex-none">
+        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-neutral-100 px-3 py-2.5 md:w-56 md:flex-none">
           <Filter className="size-4 text-neutral-500" />
           <input placeholder="Filter by mount path" className="w-full bg-transparent text-sm outline-none placeholder:text-neutral-500" />
         </label>
-        <IconButton className="size-12"><LayoutList className="size-5" /></IconButton>
+        <IconButton aria-label="Change volume view" className="size-10 shrink-0">
+          <LayoutList className="size-4" />
+        </IconButton>
       </div>
     </Card>
   );

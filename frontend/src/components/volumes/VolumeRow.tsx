@@ -20,18 +20,18 @@ export default function VolumeRow({ v }: { v: Volume }) {
   const nvmePct = (v.nvmeTB / (v.nvmeTB + v.s3TB)) * 100;
 
   return (
-    <motion.div variants={fadeUp} whileHover={{ backgroundColor: "#fafafa" }} className={`${ROW_GRID} border-b border-neutral-200 px-10 py-9 last:border-0`}>
+    <motion.div variants={fadeUp} className={`${ROW_GRID} min-w-262.5 border-b border-neutral-200 px-6 py-6 transition-colors duration-150 ease-out hover:bg-neutral-50 last:border-0`}>
       <div>
         <p className="font-medium">{v.name}</p>
         <div className="mt-1 flex items-center gap-2 text-sm text-neutral-500">
           <FolderClosed className="size-3.5" /> {v.mount}
-          <IconButton onClick={copy} className="size-9 bg-neutral-100">
-            {copied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
+          <IconButton aria-label={copied ? "Mount path copied" : "Copy mount path"} onClick={copy} className="size-8 bg-neutral-100">
+            {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
           </IconButton>
         </div>
       </div>
 
-      <div className="max-w-[235px]">
+      <div className="max-w-58.75">
         <p className="mb-1.5 text-xs">{v.usedTB}/{v.totalTB}TB</p>
         <TierBar segments={[{ percent: nvmePct, className: "bg-brand" }]} />
         <div className="mt-1.5 flex justify-between text-xs">
