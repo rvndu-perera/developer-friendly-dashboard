@@ -1,9 +1,8 @@
-import React from 'react'
+"use client";
+import { motion, type HTMLMotionProps } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { fadeUp } from "@/lib/motion";
 
-function Card() {
-  return (
-    <div>Card</div>
-  )
+export default function Card({ className, ...props }: HTMLMotionProps<"section">) {
+  return <motion.section variants={fadeUp} className={cn("rounded-3xl bg-white", className)} {...props} />;
 }
-
-export default Card
