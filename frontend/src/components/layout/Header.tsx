@@ -1,16 +1,24 @@
 "use client";
 import { motion } from "framer-motion";
-import { Bell, Search } from "lucide-react";
+import { Bell, Menu, Search } from "lucide-react";
 import Image from "next/image";
 
-export default function Header() {
+export default function Header({ onMenuClick }: { onMenuClick?: () => void }) {
   return (
     <motion.header
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 sm:px-5 lg:rounded-3xl lg:px-7"
     >
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2.5 sm:gap-3">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Open navigation menu"
+          className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700 transition-colors hover:bg-neutral-200 lg:hidden"
+        >
+          <Menu className="size-5" />
+        </button>
         <Image
           src="/head-logo.png"
           alt="Japolic"

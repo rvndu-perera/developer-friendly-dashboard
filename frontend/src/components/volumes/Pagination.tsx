@@ -12,11 +12,11 @@ export default function Pagination({ page, pages, showing, total, onChange }: Pr
         <span className="hidden h-5 w-px bg-neutral-300 sm:block" />
         <span className="font-medium text-brand">All POSIX drivers healthy</span>
       </div>
-      <div className="flex items-center gap-2 sm:gap-4">
+      <div className="flex w-full items-center justify-center gap-3 sm:w-auto sm:justify-end sm:gap-5">
         <Button variant="ghost" disabled={page === 1} onClick={() => onChange(page - 1)} className="px-3 py-2 disabled:opacity-40">
           <ArrowLeft className="size-4" /> Previous
         </Button>
-        <span className="text-neutral-500">page {page} out of {pages}</span>
+        <span className="whitespace-nowrap text-xs text-neutral-500 sm:text-sm">page {page} out of {pages}</span>
         <Button disabled={page === pages} onClick={() => onChange(page + 1)} className="px-4 py-2 disabled:opacity-40">
           Next <ArrowRight className="size-4" />
         </Button>

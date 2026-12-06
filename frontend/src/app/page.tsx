@@ -25,17 +25,17 @@ export default function Page() {
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Storage Volumes</h1>
             <p className="mt-2 max-w-3xl text-sm text-neutral-600 sm:text-base">Distributed POSIX and NVMe-oF pools backed by automatic transparent S3 Glacier auto tiering.</p>
           </div>
-          <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
             <Button
               variant="secondary"
               onClick={() => setIsConnectDrawerOpen(true)}
-              className="flex-1 bg-white px-4 py-2.5 sm:flex-none"
+              className="w-full bg-white px-4 py-2.5 sm:w-auto"
             >
               <SquareTerminal className="size-4" /> Connect a Server
             </Button>
             <Button
               onClick={() => setIsCreateVolumeOpen(true)}
-              className="flex-1 px-4 py-2.5 sm:flex-none"
+              className="w-full px-4 py-2.5 sm:w-auto"
             >
               <Plus className="size-4" /> Create Volume
             </Button>
